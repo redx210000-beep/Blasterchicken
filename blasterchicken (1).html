@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chicken Blaster — It's Really Juicy!</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --red:#d41920;--yellow:#f5c400;--dark:#1a0500;--white:#fff;--gray:#f7f3ee;--lr:#fff0f0; }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Nunito',sans-serif;background:var(--white);color:var(--dark);overflow-x:hidden;}
+  html{scroll-behavior:smooth;}
+  nav{background:var(--red);padding:0 48px;display:flex;align-items:center;justify-content:space-between;height:68px;position:sticky;top:0;z-index:1000;box-shadow:0 3px 16px rgba(0,0,0,.25);}
+  .logo-wrap{display:flex;align-items:center;gap:12px;}
+  .logo-icon{width:48px;height:48px;background:var(--yellow);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;}
+  .logo-text .top{font-family:'Bebas Neue',cursive;font-size:13px;color:var(--yellow);letter-spacing:3px;}
+  .logo-text .main{font-family:'Bebas Neue',cursive;font-size:30px;color:white;letter-spacing:1px;line-height:1;}
+  .logo-text .tag{font-size:10px;color:rgba(255,255,255,.6);font-weight:700;font-style:italic;}
+  nav ul{list-style:none;display:flex;gap:28px;align-items:center;}
+  nav ul li a{color:rgba(255,255,255,.9);text-decoration:none;font-weight:800;font-size:14px;transition:color .2s;}
+  nav ul li a:hover{color:var(--yellow);}
+  .nav-cta{background:var(--yellow)!important;color:var(--dark)!important;padding:9px 22px;border-radius:24px;font-weight:900!important;}
+
+  .hero{background:var(--dark);min-height:580px;display:flex;align-items:center;position:relative;overflow:hidden;padding:60px 48px;}
+  .hbc{position:absolute;width:600px;height:600px;border-radius:50%;background:var(--red);opacity:.12;right:-100px;top:-100px;}
+  .hbc2{position:absolute;width:280px;height:280px;border-radius:50%;background:var(--yellow);opacity:.07;left:-60px;bottom:-60px;}
+  .hero-content{max-width:520px;z-index:2;}
+  .hero-badge{background:var(--yellow);color:var(--dark);font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase;padding:6px 16px;border-radius:4px;display:inline-block;margin-bottom:20px;animation:fadeUp .5s ease both;}
+  .hero h1{font-family:'Bebas Neue',cursive;font-size:90px;line-height:.88;color:white;margin-bottom:8px;animation:fadeUp .6s ease both .1s;}
+  .hero h1 .accent{color:var(--yellow);}
+  .tagline{font-family:'Bebas Neue',cursive;font-size:26px;color:rgba(255,255,255,.45);letter-spacing:3px;margin-bottom:20px;font-style:italic;animation:fadeUp .6s ease both .2s;}
+  .hero p{color:rgba(255,255,255,.65);font-size:16px;line-height:1.7;margin-bottom:36px;font-weight:600;animation:fadeUp .6s ease both .3s;}
+  .hero-btns{display:flex;gap:14px;animation:fadeUp .6s ease both .4s;}
+  .btn-red{background:var(--red);color:white;padding:14px 32px;border-radius:32px;font-weight:900;font-size:15px;text-decoration:none;border:none;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 4px 20px rgba(212,25,32,.5);display:inline-block;}
+  .btn-red:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(212,25,32,.6);}
+  .btn-outline{background:transparent;color:white;padding:14px 32px;border-radius:32px;font-weight:800;font-size:15px;text-decoration:none;border:2px solid rgba(255,255,255,.25);transition:border-color .2s,color .2s;display:inline-block;}
+  .btn-outline:hover{border-color:var(--yellow);color:var(--yellow);}
+  .hero-right{position:absolute;right:48px;top:50%;transform:translateY(-50%);z-index:2;text-align:center;animation:fadeUp .8s ease both .2s;}
+  .hero-rest-img{width:340px;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.5);border:3px solid rgba(255,255,255,.1);}
+  .hero-img-tag{background:var(--yellow);color:var(--dark);font-weight:900;font-size:12px;padding:6px 16px;border-radius:20px;display:inline-block;margin-top:12px;}
+
+  .ticker{background:var(--yellow);padding:12px 0;overflow:hidden;white-space:nowrap;}
+  .ticker-inner{display:inline-block;animation:tick 22s linear infinite;}
+  .ticker-inner span{font-weight:900;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--dark);margin:0 32px;}
+
+  .sauces-bar{background:var(--gray);padding:18px 48px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .sauce-lbl{font-weight:900;font-size:13px;color:#999;margin-right:6px;}
+  .sauce-pill{background:white;border:2px solid #eee;border-radius:24px;padding:7px 16px;font-weight:800;font-size:13px;display:flex;align-items:center;gap:8px;cursor:pointer;transition:border-color .2s,transform .15s;}
+  .sauce-pill:hover{border-color:var(--red);transform:translateY(-2px);}
+  .sdot{width:14px;height:14px;border-radius:50%;}
+  .sauce-price{margin-left:auto;font-weight:900;font-size:13px;color:var(--red);}
+
+  .section{padding:72px 48px;}
+  .sec-lbl{font-size:11px;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:8px;}
+  .sec-title{font-family:'Bebas Neue',cursive;font-size:52px;color:var(--dark);line-height:1;margin-bottom:6px;}
+  .sec-sub{color:#aaa;font-size:15px;font-weight:600;margin-bottom:44px;}
+
+  .broast-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .bc{border-radius:20px;overflow:hidden;border:2px solid #eee;transition:transform .2s,box-shadow .2s;cursor:pointer;background:white;}
+  .bc:hover{transform:translateY(-6px);box-shadow:0 16px 48px rgba(0,0,0,.12);}
+  .bc-head{padding:20px 24px;display:flex;justify-content:space-between;align-items:center;}
+  .bc-head h3{font-family:'Bebas Neue',cursive;font-size:32px;color:white;letter-spacing:1px;}
+  .bc-price{font-family:'Bebas Neue',cursive;font-size:28px;color:var(--yellow);}
+  .bc-body{padding:20px 24px;}
+  .bi{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #f0f0f0;font-size:14px;font-weight:700;}
+  .bi:last-child{border-bottom:none;}
+  .qb{background:var(--red);color:white;font-size:11px;font-weight:900;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .bc-tags{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;}
+  .tag{background:var(--lr);color:var(--red);font-size:11px;font-weight:900;padding:4px 10px;border-radius:20px;}
+
+  .burger-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px;}
+  .bcard{background:white;border-radius:20px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.07);transition:transform .2s,box-shadow .2s;cursor:pointer;border:2px solid transparent;}
+  .bcard:hover{transform:translateY(-6px);box-shadow:0 16px 48px rgba(0,0,0,.14);border-color:var(--yellow);}
+  .bimg{background:var(--gray);height:160px;display:flex;align-items:center;justify-content:center;font-size:72px;}
+  .bbar{background:var(--dark);padding:10px 20px;display:flex;justify-content:space-between;align-items:center;}
+  .bbar h3{font-family:'Bebas Neue',cursive;font-size:20px;color:white;letter-spacing:1px;}
+  .bbar .bp{font-family:'Bebas Neue',cursive;font-size:22px;color:var(--yellow);}
+  .bdesc{padding:14px 20px;color:#888;font-size:13px;font-weight:600;line-height:1.5;}
+
+  .promo{background:var(--red);margin:0 48px;border-radius:28px;padding:52px 60px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;position:relative;overflow:hidden;}
+  .promo::before{content:'';position:absolute;width:300px;height:300px;background:rgba(255,255,255,.05);border-radius:50%;right:-60px;top:-60px;}
+  .promo h2{font-family:'Bebas Neue',cursive;font-size:52px;color:white;line-height:1;}
+  .promo h2 em{color:var(--yellow);font-style:normal;}
+  .promo p{color:rgba(255,255,255,.75);font-size:15px;font-weight:700;margin-top:10px;max-width:340px;line-height:1.6;}
+  .promo-price{font-family:'Bebas Neue',cursive;font-size:80px;color:var(--yellow);line-height:1;}
+  .promo-old{color:rgba(255,255,255,.5);font-size:14px;font-weight:700;text-decoration:line-through;margin-bottom:8px;}
+  .promo-what{color:rgba(255,255,255,.75);font-size:13px;font-weight:700;margin-bottom:20px;line-height:1.5;}
+  .btn-yellow{background:var(--yellow);color:var(--dark);padding:14px 36px;border-radius:32px;font-weight:900;font-size:15px;text-decoration:none;display:inline-block;transition:transform .15s;box-shadow:0 4px 16px rgba(0,0,0,.2);}
+  .btn-yellow:hover{transform:translateY(-2px);}
+
+  .deals-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;margin-top:40px;}
+  .dcard{background:white;border-radius:20px;overflow:hidden;border:2px solid #eee;transition:transform .2s,box-shadow .2s,border-color .2s;cursor:pointer;}
+  .dcard:hover{transform:translateY(-5px);box-shadow:0 12px 40px rgba(0,0,0,.1);border-color:var(--red);}
+  .dhead{background:var(--dark);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;}
+  .dhead h3{font-family:'Bebas Neue',cursive;font-size:22px;color:var(--yellow);letter-spacing:1px;}
+  .dhead .dp{font-family:'Bebas Neue',cursive;font-size:26px;color:white;}
+  .dbody{padding:16px 20px;}
+  .di{font-size:13px;font-weight:700;color:#555;padding:5px 0;display:flex;align-items:center;gap:8px;}
+  .di::before{content:'';width:6px;height:6px;background:var(--red);border-radius:50%;flex-shrink:0;}
+
+  .kids{background:var(--yellow);border-radius:20px;padding:32px;display:flex;align-items:center;gap:32px;margin-top:40px;}
+  .kids-emoji{font-size:72px;}
+  .kids h3{font-family:'Bebas Neue',cursive;font-size:36px;color:var(--dark);}
+  .kids p{color:rgba(26,5,0,.7);font-size:14px;font-weight:700;margin:8px 0 16px;line-height:1.6;}
+  .kids .kp{font-family:'Bebas Neue',cursive;font-size:44px;color:var(--red);}
+
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:40px;}
+  .wcard{background:white;border-radius:20px;padding:32px 24px;text-align:center;border:2px solid #f0f0f0;transition:border-color .2s,transform .2s;}
+  .wcard:hover{border-color:var(--red);transform:translateY(-4px);}
+  .wi{font-size:44px;margin-bottom:14px;}
+  .wcard h3{font-weight:900;font-size:16px;margin-bottom:8px;}
+  .wcard p{color:#aaa;font-size:13px;font-weight:600;line-height:1.6;}
+
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
+  .contact-info h2{font-family:'Bebas Neue',cursive;font-size:48px;margin-bottom:28px;}
+  .ci{display:flex;gap:16px;align-items:flex-start;margin-bottom:22px;}
+  .ci-icon{background:var(--red);color:white;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+  .ci-text h4{font-weight:900;font-size:15px;margin-bottom:4px;}
+  .ci-text p{color:#888;font-size:14px;font-weight:600;line-height:1.5;}
+  .map-box{background:var(--gray);border-radius:20px;height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border:2px dashed #ddd;}
+  .map-box .me{font-size:56px;}
+  .map-box p{font-weight:800;color:#aaa;font-size:14px;}
+
+  footer{background:var(--dark);color:white;padding:56px 48px 24px;}
+  .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px;}
+  .flogo{font-family:'Bebas Neue',cursive;font-size:30px;color:var(--yellow);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+  .footer-brand p{color:rgba(255,255,255,.45);font-size:14px;font-weight:600;line-height:1.7;max-width:240px;}
+  .footer-col h4{font-weight:900;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--yellow);margin-bottom:18px;}
+  .footer-col ul{list-style:none;}
+  .footer-col ul li{margin-bottom:10px;}
+  .footer-col ul li a{color:rgba(255,255,255,.55);text-decoration:none;font-size:14px;font-weight:600;transition:color .2s;}
+  .footer-col ul li a:hover{color:white;}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+  .footer-bottom p{color:rgba(255,255,255,.35);font-size:13px;font-weight:600;}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  @media(max-width:900px){
+    nav ul{display:none;}
+    .hero{padding:48px 24px;}
+    .hero h1{font-size:60px;}
+    .hero-right{display:none;}
+    .section{padding:48px 24px;}
+    .broast-grid,.burger-grid,.why-grid{grid-template-columns:1fr;}
+    .contact-grid,.footer-grid{grid-template-columns:1fr 1fr;}
+    .promo{margin:0 24px;padding:32px;}
+    .promo h2{font-size:40px;}
+    .promo-price{font-size:56px;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo-wrap">
+    <div class="logo-icon">🐔</div>
+    <div class="logo-text">
+      <div class="top">Chicken</div>
+      <div class="main">Blaster</div>
+      <div class="tag">It's Really Juicy!</div>
+    </div>
+  </div>
+  <ul>
+    <li><a href="#broast">Broast</a></li>
+    <li><a href="#burgers">Burgers</a></li>
+    <li><a href="#deals">Deals</a></li>
+    <li><a href="#contact">Find Us</a></li>
+    <li><a href="tel:+92300000000" class="nav-cta">Order Now</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hbc"></div><div class="hbc2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Hazro's #1 Chicken Restaurant</div>
+    <h1>Chicken<br><span class="accent">Blaster</span></h1>
+    <div class="tagline">It's Really Juicy!</div>
+    <p>Pakistan ka sabse crispy, juicy, aur bold chicken — Spicy Broast, Zinger Burgers, Hot Wings aur 8 Blaster Deals!</p>
+    <div class="hero-btns">
+      <a href="#broast" class="btn-red">See Full Menu</a>
+      <a href="#deals" class="btn-outline">Today's Deals</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="Screenshot_2026-03-14_023711.png" alt="Chicken Blaster Restaurant Hazro" class="hero-rest-img" onerror="this.style.fontSize='120px';this.outerHTML='<div style=\'font-size:120px;filter:drop-shadow(0 20px 40px rgba(0,0,0,.5))\'>🐔</div>'">
+    <div class="hero-img-tag">Now Open in Hazro!</div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>Spicy Broast</span><span>Zinger Burger</span><span>Fillet Burger</span><span>Blaster Burger</span><span>Hot Wings</span><span>Family Deals</span><span>Kids Meal</span><span>Chicken Nuggets</span><span>Blaster Deals</span><span>It's Really Juicy</span>
+    <span>Spicy Broast</span><span>Zinger Burger</span><span>Fillet Burger</span><span>Blaster Burger</span><span>Hot Wings</span><span>Family Deals</span><span>Kids Meal</span><span>Chicken Nuggets</span><span>Blaster Deals</span><span>It's Really Juicy</span>
+  </div>
+</div>
+
+<div class="sauces-bar">
+  <span class="sauce-lbl">Available Dips:</span>
+  <div class="sauce-pill"><div class="sdot" style="background:#f0f0e0;border:1px solid #ddd"></div>Garlic</div>
+  <div class="sauce-pill"><div class="sdot" style="background:#f5c400"></div>Honey</div>
+  <div class="sauce-pill"><div class="sdot" style="background:#b34a1c"></div>Chipotle</div>
+  <div class="sauce-pill"><div class="sdot" style="background:#d4e8b0"></div>Coleslaw</div>
+  <span class="sauce-price">Sauce Pack: Rs. 200/-</span>
+</div>
+
+<section class="section" id="broast">
+  <div class="sec-lbl">Signature Item</div>
+  <div class="sec-title">Spicy Broast</div>
+  <div class="sec-sub">Bold Taste with Ultimate Crunch!</div>
+  <div class="broast-grid">
+    <div class="bc">
+      <div class="bc-head" style="background:var(--red)"><h3>Quarter</h3><div class="bc-price">Rs. 600</div></div>
+      <div class="bc-body">
+        <div class="bi"><div class="qb">1x</div>Leg Piece</div>
+        <div class="bi"><div class="qb">1x</div>Thigh Piece</div>
+        <div class="bi"><div class="qb">2x</div>Sauce Dip</div>
+        <div class="bi"><div class="qb">1x</div>Bun</div>
+        <div class="bi"><div class="qb">1x</div>Fries</div>
+        <div class="bc-tags"><span class="tag">Optimal</span><span class="tag">Spicy</span><span class="tag">Fried</span></div>
+      </div>
+    </div>
+    <div class="bc">
+      <div class="bc-head" style="background:#1a0500"><h3>Half</h3><div class="bc-price">Rs. 1,100</div></div>
+      <div class="bc-body">
+        <div class="bi"><div class="qb">1x</div>Leg Piece</div>
+        <div class="bi"><div class="qb">1x</div>Thigh Piece</div>
+        <div class="bi"><div class="qb">1x</div>Chest Piece</div>
+        <div class="bi"><div class="qb">1x</div>Wings</div>
+        <div class="bi"><div class="qb">3x</div>Sauce Dips</div>
+        <div class="bi"><div class="qb">2x</div>Bun</div>
+        <div class="bi"><div class="qb">1x</div>Fries</div>
+        <div class="bc-tags"><span class="tag">Spicy</span><span class="tag">Fried</span></div>
+      </div>
+    </div>
+    <div class="bc">
+      <div class="bc-head" style="background:#8b0000"><h3>Full</h3><div class="bc-price">Rs. 2,100</div></div>
+      <div class="bc-body">
+        <div class="bi"><div class="qb">2x</div>Leg Piece</div>
+        <div class="bi"><div class="qb">2x</div>Thigh Piece</div>
+        <div class="bi"><div class="qb">2x</div>Chest Piece</div>
+        <div class="bi"><div class="qb">2x</div>Wings</div>
+        <div class="bi"><div class="qb">3x</div>Sauce Dips</div>
+        <div class="bi"><div class="qb">3x</div>Bun</div>
+        <div class="bi"><div class="qb">1x</div>Fries</div>
+        <div class="bc-tags"><span class="tag">Spicy</span><span class="tag">Fried</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--gray)" id="burgers">
+  <div class="sec-lbl">Fresh & Crispy</div>
+  <div class="sec-title">Burgers</div>
+  <div class="sec-sub">Fresh, Crispy and Delicious!</div>
+  <div class="burger-grid">
+    <div class="bcard">
+      <div class="bimg">🍔</div>
+      <div class="bbar"><h3>Blaster Burger</h3><div class="bp">Rs. 600</div></div>
+      <div class="bdesc">Our signature Blaster patty with special sauce — bold, crispy, aur ekdum mast!</div>
+    </div>
+    <div class="bcard">
+      <div class="bimg">🍔</div>
+      <div class="bbar"><h3>Zinger Burger</h3><div class="bp">Rs. 400</div></div>
+      <div class="bdesc">Crispy chicken fillet with zesty zinger sauce — classic aur zabardast taste!</div>
+    </div>
+    <div class="bcard">
+      <div class="bimg">🍔</div>
+      <div class="bbar"><h3>Fillet Burger</h3><div class="bp">Rs. 400</div></div>
+      <div class="bdesc">Tender chicken fillet, fresh veggies, creamy sauce — soft bun mein kamaal!</div>
+    </div>
+  </div>
+</section>
+
+<div class="promo" id="deals">
+  <div>
+    <h2>Blaster <em>Deals</em><br>Are Here!</h2>
+    <p>Unbeatable Taste With Bigger Deals! Family, dost, har khushi ke liye perfect deal.</p>
+  </div>
+  <div style="text-align:center">
+    <div class="promo-what">Deal 001 — Zinger Burger + Chicken Pc + Fries + Drink</div>
+    <div class="promo-price">730/-</div>
+    <div class="promo-old">Regular: Rs. 950</div>
+    <a href="#contact" class="btn-yellow">Order Now</a>
+  </div>
+</div>
+
+<section class="section" style="background:var(--gray)">
+  <div class="sec-lbl">Save More</div>
+  <div class="sec-title">Blaster Deals</div>
+  <div class="sec-sub">Unbeatable Taste With Bigger Deals!</div>
+  <div class="deals-grid">
+    <div class="dcard"><div class="dhead"><h3>Deal 001</h3><div class="dp">Rs. 730</div></div><div class="dbody"><div class="di">1x Zinger Burger</div><div class="di">1x Chicken Piece</div><div class="di">1x Fries</div><div class="di">1x Regular Drink</div></div></div>
+    <div class="dcard"><div class="dhead"><h3>Deal 002</h3><div class="dp">Rs. 1,400</div></div><div class="dbody"><div class="di">2x Zinger Burger</div><div class="di">2x Chicken Piece</div><div class="di">1x Fries</div><div class="di">1x Regular Drink</div><div class="di">1x Coleslaw</div></div></div>
+    <div class="dcard"><div class="dhead"><h3>Deal 003</h3><div class="dp">Rs. 1,850</div></div><div class="dbody"><div class="di">3x Blaster Burger</div><div class="di">1x 1 Ltr Drink</div></div></div>
+    <div class="dcard"><div class="dhead"><h3>Deal 004</h3><div class="dp">Rs. 1,550</div></div><div class="dbody"><div class="di">2x Zinger Burger</div><div class="di">2x Fillet Burger</div><div class="di">1x 1 Ltr Drink</div></div></div>
+    <div class="dcard"><div class="dhead"><h3>Deal 005</h3><div class="dp">Rs. 2,700</div></div><div class="dbody"><div class="di">4x Zinger Burger</div><div class="di">4x Chicken Piece</div><div class="di">2x Fries</div><div class="di">1x 1.5 Ltr Drink</div><div class="di">1x Coleslaw</div></div></div>
+    <div class="dcard"><div class="dhead"><h3>Deal 006</h3><div class="dp">Rs. 1,350</div></div><div class="dbody"><div class="di">2x Fillet Burger</div><div class="di">2x Chicken Piece</div><div class="di">2x Regular Drink</div></div></div>
+    <div class="dcard"><div class="dhead"><h3>Deal 007</h3><div class="dp">Rs. 500</div></div><div class="dbody"><div class="di">6x Chicken Nuggets</div><div class="di">1x Small Fries</div><div class="di">1x Regular Drink</div></div></div>
+    <div class="dcard"><div class="dhead"><h3>Deal 008</h3><div class="dp">Rs. 1,950</div></div><div class="dbody"><div class="di">2x Blaster Burger</div><div class="di">2x Chicken Piece</div><div class="di">2x Regular Drink</div></div></div>
+  </div>
+  <div class="kids">
+    <div class="kids-emoji">🧒</div>
+    <div>
+      <h3>Kids Meal</h3>
+      <p>Chote bachon ke liye special! Crunch Burger + Fries + Milo — perfect size, perfect taste!</p>
+      <div class="kp">Rs. 550/-</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="sec-lbl">Our Promise</div>
+  <div class="sec-title">Why Chicken Blaster?</div>
+  <div class="sec-sub">Hazro ka sabse pasandida chicken restaurant</div>
+  <div class="why-grid">
+    <div class="wcard"><div class="wi">🔥</div><h3>Fresh Daily</h3><p>Roz subah fresh chicken aata hai. Koi frozen cheez nahi — bilkul guarantee ke saath.</p></div>
+    <div class="wcard"><div class="wi">💥</div><h3>Bold Flavours</h3><p>Secret spice blend jo sirf Chicken Blaster mein milta hai — ek baar khao, baar baar aao.</p></div>
+    <div class="wcard"><div class="wi">💰</div><h3>8 Value Deals</h3><p>Family se leke solo tak, chota budget ho ya bara — har kisi ke liye deal hai.</p></div>
+    <div class="wcard"><div class="wi">⚡</div><h3>Fast Service</h3><p>Aapka order jaldi ready — kyunki aapka waqt humein bhi aziz hai.</p></div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--gray)" id="contact">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="sec-lbl">Come Visit Us</div>
+      <h2>Find Blaster Chicken</h2>
+      <div class="ci"><div class="ci-icon">📍</div><div class="ci-text"><h4>Address</h4><p>Hazro, Attock District<br>Punjab, Pakistan</p></div></div>
+      <div class="ci"><div class="ci-icon">📞</div><div class="ci-text"><h4>Phone / WhatsApp</h4><p>Apna number yahan add hoga<br>Call ya WhatsApp kar ke order karo</p></div></div>
+      <div class="ci"><div class="ci-icon">🕐</div><div class="ci-text"><h4>Opening Hours</h4><p>Open Daily — Lunch to Late Night</p></div></div>
+      <div class="ci"><div class="ci-icon">🚗</div><div class="ci-text"><h4>Dine In & Takeaway</h4><p>Dono available hain — aap ki marzi!</p></div></div>
+      <a href="tel:+92300000000" class="btn-red" style="margin-top:8px">Call to Order</a>
+    </div>
+    <div class="map-box">
+      <span class="me">🗺️</span>
+      <p>Hazro, Attock, Punjab</p>
+      <small style="color:#bbb;font-size:12px;font-weight:600">Google Maps link yahan add hoga</small>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="flogo">🐔 Chicken Blaster</div>
+      <p>Hazro ka favourite chicken restaurant. Bold taste, crispy texture, juicy inside — har bite mein blast!</p>
+    </div>
+    <div class="footer-col"><h4>Menu</h4><ul><li><a href="#broast">Spicy Broast</a></li><li><a href="#burgers">Burgers</a></li><li><a href="#deals">Blaster Deals</a></li><li><a href="#deals">Kids Meal</a></li></ul></div>
+    <div class="footer-col"><h4>Info</h4><ul><li><a href="#">About Us</a></li><li><a href="#contact">Contact</a></li><li><a href="#">Careers</a></li></ul></div>
+    <div class="footer-col"><h4>Follow Us</h4><ul><li><a href="#">Facebook</a></li><li><a href="#">Instagram</a></li><li><a href="#">WhatsApp</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Chicken Blaster. All rights reserved. Hazro, Punjab, Pakistan.</p>
+    <p>It's Really Juicy! 🍗</p>
+  </div>
+</footer>
+</body>
+</html>
